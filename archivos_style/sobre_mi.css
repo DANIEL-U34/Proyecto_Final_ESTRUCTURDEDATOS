@@ -1,0 +1,850 @@
+/* ============================================= */
+/* RESET GENERAL */
+/* Estas reglas eliminan los márgenes por defecto
+   y preparan la página para que todos los
+   navegadores se comporten igual. */
+/* ============================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f1f0;
+    color:#333;
+}
+
+
+/* -------------------------------------------------- */
+/* ENCABEZADO */
+/* -------------------------------------------------- */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* -------------------------------------------------- */
+/* LOGO */
+/* -------------------------------------------------- */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: -3px;
+}
+
+
+/* -------------------------------------------------- */
+/* MENÚ */
+/* -------------------------------------------------- */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+
+/* ============================================= */
+/* PORTADA SOBRE MÍ */
+/* Imagen principal con efecto oscuro */
+/* ============================================= */
+
+.portada-sobre-mi{
+
+    min-height:55vh;
+
+    background-image:url("../img_index/fondo_sobre_mi2.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment: fixed;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+/* ============================================= */
+/* CAPA OSCURA */
+/* Oscurece la imagen de fondo para que el texto
+   se lea mejor */
+/* ============================================= */
+
+.capa-oscura-sobre-mi{
+
+    width:100%;
+
+    height:100%;
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    background:linear-gradient(
+        to right,
+        rgba(18,18,18,.75),
+        rgba(18,18,18,.45)
+    );
+
+}
+
+
+/* ============================================= */
+/* CONTENIDO DE LA PORTADA */
+/* Contiene el título y descripción */
+/* ============================================= */
+
+.contenido-portada-sobre-mi{
+
+    width:85%;
+
+    max-width:1200px;
+
+    position:relative;
+
+    z-index:2;
+
+    color:white;
+    
+
+}
+
+/* Limita el ancho del texto */
+
+.contenido-portada-sobre-mi h1,
+.contenido-portada-sobre-mi p{
+
+    max-width: 650px;
+
+}
+
+
+/* Texto pequeño sobre el título */
+
+.subtitulo-portada {
+    color: #c68663;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Título principal de la portada */
+
+.contenido-portada-sobre-mi h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 65px;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+/* Descripción principal */
+
+.descripcion-portada-sobre-mi {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ============================================= */
+/* PRESENTACIÓN PERSONAL */
+/* Da espacio a la sección ¿Quién soy? */
+/* ============================================= */
+
+.seccion-presentacion-personal {
+    width: 100%;
+    padding: 90px 0;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR */
+/* Organiza la fotografía y el texto en dos
+   columnas */
+/* ============================================= */
+
+.contenedor-sobre-mi{
+
+    width:85%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:350px 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+
+/* ============================================= */
+/* FOTOGRAFÍA */
+/* Estilo de la imagen personal */
+/* ============================================= */
+
+.foto-sobre-mi img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.20);
+
+}
+
+
+/* ============================================= */
+/* TEXTO */
+/* Estilo de toda la información personal */
+/* ============================================= */
+
+.texto-sobre-mi h2{
+
+    font-family:Georgia, serif;
+
+    font-size:42px;
+
+    color:#48434f;
+
+    margin-bottom:25px;
+
+}
+
+.texto-sobre-mi p{
+
+    line-height:1.9;
+
+    margin-bottom:18px;
+
+    color:#555;
+
+}
+
+
+/* ============================================= */
+/* SECCIONES INTERCALADAS */
+/* Contenedor general de las secciones de datos,
+   personalidad, cualidades y curiosidades */
+/* ============================================= */
+
+.secciones-sobre-mi {
+    width: 100%;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* BLOQUE PRINCIPAL */
+/* Organiza cada sección en dos columnas:
+   una para el texto y otra para la imagen */
+/* ============================================= */
+
+.bloque-sobre-mi {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+
+    border-bottom: 1px solid rgba(72, 67, 79, .15);
+}
+
+
+/* ============================================= */
+/* BLOQUE INVERTIDO */
+/* Hace que la imagen aparezca a la izquierda
+   y el texto a la derecha */
+/* ============================================= */
+
+.bloque-invertido .contenido-bloque {
+    order: 2;
+}
+
+.bloque-invertido .contenedor-imagen-bloque {
+    order: 1;
+}
+
+
+/* ============================================= */
+/* TEXTO DE CADA BLOQUE */
+/* ============================================= */
+
+.contenido-bloque {
+    position: relative;
+    z-index: 2;
+}
+
+.subtitulo-bloque {
+    color: #c2835f;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.contenido-bloque h2 {
+    color: #48434f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.contenido-bloque h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    background-color: #c2835f;
+
+    margin-top: 18px;
+}
+
+.descripcion-bloque {
+    color: #56515a;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* ============================================= */
+/* IMAGEN Y DECORACIÓN */
+/* ============================================= */
+
+.contenedor-imagen-bloque {
+    min-height: 500px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor-imagen-bloque img {
+    width: 82%;
+    height: 440px;
+
+    object-fit: cover;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .18);
+}
+
+
+/* Rectángulo de color detrás de la imagen */
+
+.fondo-decorativo-imagen {
+    width: 75%;
+    height: 390px;
+
+    background-color: #d8c7bd;
+
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    z-index: 1;
+}
+
+
+/* Cambia el rectángulo de lado cuando el bloque
+   se encuentra invertido */
+
+.bloque-invertido .fondo-decorativo-imagen {
+    right: auto;
+    left: 0;
+}
+
+
+/* ============================================= */
+/* CUADRO SOBRE LA IMAGEN */
+/* ============================================= */
+
+.titulo-sobre-imagen {
+    width: 75%;
+
+    background-color: #48434f;
+    color: #ffffff;
+
+    padding: 22px 28px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 3;
+}
+
+.bloque-invertido .titulo-sobre-imagen {
+    left: auto;
+    right: 0;
+}
+
+.titulo-sobre-imagen h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.titulo-sobre-imagen p {
+    color: #dfc1af;
+    font-size: 14px;
+}
+
+
+/* ============================================= */
+/* INFORMACIÓN PERSONAL SIMPLE */
+/* Muestra los datos sin tarjetas ni fondos */
+/* ============================================= */
+
+.lista-datos-personales {
+    margin-top: 32px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 40px;
+}
+
+.dato-personal {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 5px 0;
+}
+
+.icono-dato {
+    font-size: 25px;
+}
+
+.dato-personal strong {
+    display: block;
+
+    color: #48434f;
+    font-size: 18px;
+
+    margin-bottom: 6px;
+}
+
+.dato-personal p {
+    color: #666168;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ============================================= */
+/* CARACTERÍSTICAS SIMPLES */
+/* Lista sin tarjetas, sombras ni bordes */
+/* ============================================= */
+
+.lista-caracteristicas {
+    margin-top: 30px;
+
+    display: grid;
+    gap: 16px;
+}
+
+.caracteristica {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 4px 0;
+}
+
+.caracteristica span {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background-color: #c2835f;
+    color: #ffffff;
+
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.caracteristica p {
+    color: #56515a;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ============================================= */
+/* CUALIDADES SIMPLES */
+/* Números, títulos y descripciones sin tarjetas */
+/* ============================================= */
+
+.lista-cualidades {
+    margin-top: 35px;
+
+    display: grid;
+    grid-template-columns: repeat(1fr);
+    gap: 28px;;
+}
+
+.cualidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 5px 0;
+}
+
+.numero-cualidad {
+    color: #c2835f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+
+    flex-shrink: 0;
+}
+
+.cualidad h3 {
+    color: #48434f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+
+    margin-bottom: 9px;
+}
+
+.cualidad p {
+    color: #666168;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ============================================= */
+/* DATOS CURIOSOS SIMPLES */
+/* Número y descripción sin tarjetas */
+/* ============================================= */
+
+.lista-curiosidades {
+    margin-top: 30px;
+
+    display: grid;
+    gap: 24px;
+}
+
+.curiosidad {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    align-items: start;
+
+    padding: 5px 0;
+}
+
+.curiosidad span {
+    color: #c2835f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+}
+
+.curiosidad p {
+    color: #56515a;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ============================================= */
+/* TABLETAS */
+/* ============================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .bloque-sobre-mi {
+        width: 90%;
+        gap: 45px;
+    }
+
+    .contenido-bloque h2 {
+        font-size: 38px;
+    }
+
+    .lista-datos-personales,
+    .lista-cualidades {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-imagen-bloque img {
+        width: 85%;
+    }
+
+}
+
+
+/* ============================================= */
+/* CELULARES */
+/* ============================================= */
+
+@media screen and (max-width: 850px) {
+    /* Logo arriba y menú debajo */
+
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    /* Menú visible en varias líneas */
+
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+/* En celulares se desactiva el fondo fijo */
+
+.portada-sobre-mi {
+    min-height: 45vh;
+    background-attachment: scroll;
+}
+
+    .bloque-sobre-mi {
+        width: 85%;
+        padding: 75px 0;
+
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    /* En celulares siempre aparece primero el texto */
+
+    .bloque-invertido .contenido-bloque {
+        order: 1;
+    }
+
+    .bloque-invertido .contenedor-imagen-bloque {
+        order: 2;
+    }
+
+    .contenido-bloque {
+        text-align: left;
+    }
+
+    .contenido-bloque h2 {
+        font-size: 35px;
+    }
+
+    .contenedor-imagen-bloque {
+        min-height: 440px;
+    }
+
+    .contenedor-imagen-bloque img {
+        width: 88%;
+        height: 380px;
+    }
+
+    .fondo-decorativo-imagen {
+        width: 80%;
+        height: 330px;
+    }
+
+    .titulo-sobre-imagen {
+        width: 82%;
+    }
+
+    .lista-datos-personales,
+    .lista-cualidades {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-siguiente-pagina {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ============================================= */
+/* CELULARES PEQUEÑOS */
+/* ============================================= */
+
+@media screen and (max-width: 500px) {
+
+    .bloque-sobre-mi {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .contenido-bloque h2 {
+        font-size: 30px;
+    }
+
+    .descripcion-bloque {
+        font-size: 15px;
+    }
+
+    .lista-datos-personales {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-imagen-bloque {
+        min-height: 380px;
+    }
+
+    .contenedor-imagen-bloque img {
+        width: 90%;
+        height: 330px;
+    }
+
+    .fondo-decorativo-imagen {
+        height: 285px;
+    }
+
+    .titulo-sobre-imagen {
+        width: 88%;
+        padding: 17px 20px;
+    }
+
+    .titulo-sobre-imagen h3 {
+        font-size: 23px;
+    }
+
+
+    .nombre-logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px 12px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada-sobre-mi h1 {
+        font-size: 42px;
+    }
+
+}

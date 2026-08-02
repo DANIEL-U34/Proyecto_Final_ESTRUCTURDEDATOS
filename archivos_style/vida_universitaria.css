@@ -1,0 +1,636 @@
+/* ============================================= */
+/* REINICIO GENERAL */
+/* Elimina los espacios que coloca el navegador */
+/* ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1f0;
+    color: #333333;
+}
+
+
+/* ============================================= */
+/* ENCABEZADO */
+/* Conserva el mismo estilo de las demás páginas */
+/* ============================================= */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* LOGO */
+/* Contiene el nombre y el texto Página personal */
+/* ============================================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-top: -3px;
+}
+
+
+/* ============================================= */
+/* MENÚ DE NAVEGACIÓN */
+/* Organiza horizontalmente todos los enlaces */
+/* ============================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+/* Cambia el enlace al colocar el cursor encima
+   y marca la página que está abierta */
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+/* ============================================= */
+/* PORTADA DE VIDA UNIVERSITARIA */
+/* Utiliza una imagen principal como fondo */
+/* ============================================= */
+
+.portada-universidad {
+    min-height: 55vh;
+
+    background-image: url("../img_index/fondo_vidauniversitaria.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Mantiene el fondo fijo al desplazarse */
+    background-attachment: fixed;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CAPA OSCURA */
+/* Oscurece la imagen de fondo para leer el texto */
+/* ============================================= */
+
+.capa-oscura-universidad {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(18, 18, 18, 0.76),
+        rgba(18, 18, 18, 0.44)
+    );
+}
+
+
+/* ============================================= */
+/* CONTENIDO DE LA PORTADA */
+/* Coloca el texto principalmente a la izquierda */
+/* ============================================= */
+
+.contenido-portada-universidad {
+    width: 85%;
+    max-width: 1200px;
+
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+}
+
+/* Evita que el texto ocupe toda la pantalla */
+
+.contenido-portada-universidad h1,
+.contenido-portada-universidad p {
+    max-width: 700px;
+}
+
+.subtitulo-portada {
+    color: #c68663;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.contenido-portada-universidad h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.descripcion-portada-universidad {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ============================================= */
+/* SECCIÓN PRINCIPAL */
+/* Contiene toda la información de la carrera */
+/* ============================================= */
+
+.seccion-carrera {
+    width: 100%;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* BLOQUE DE LA CARRERA */
+/* Divide la sección en texto y carrusel */
+/* ============================================= */
+
+.bloque-carrera {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 110px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+
+/* ============================================= */
+/* TEXTO DE LA CARRERA */
+/* ============================================= */
+
+.contenido-carrera {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+.subtitulo-carrera {
+    color: #c2835f;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+.contenido-carrera h2 {
+    color: #48434f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+/* Línea decorativa debajo del título */
+
+.contenido-carrera h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    background-color: #c2835f;
+
+    margin-top: 18px;
+}
+
+.descripcion-carrera {
+    color: #56515a;
+    font-size: 17px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR DEL CARRUSEL */
+/* Agrupa las imágenes y sus decoraciones */
+/* ============================================= */
+
+.contenedor-imagen-carrera {
+    min-width: 0;
+    min-height: 500px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CARRUSEL AUTOMÁTICO */
+/* Muestra cuatro imágenes de forma automática */
+/* ============================================= */
+
+.carrusel-universidad {
+    width: 82%;
+    height: 440px;
+
+    position: relative;
+    z-index: 2;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Todas las imágenes ocupan exactamente
+   el mismo lugar dentro del carrusel */
+
+.carrusel-universidad img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+
+    animation-name: cambiarImagenUniversidad;
+    animation-duration: 16s;
+    animation-iteration-count: infinite;
+}
+
+
+/* Cada imagen comienza cuatro segundos después */
+
+.carrusel-universidad img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.carrusel-universidad img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.carrusel-universidad img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.carrusel-universidad img:nth-child(4) {
+    animation-delay: 12s;
+}
+
+
+/* ============================================= */
+/* ANIMACIÓN DEL CARRUSEL */
+/* Cada imagen permanece visible unos segundos */
+/* ============================================= */
+
+@keyframes cambiarImagenUniversidad {
+
+    0% {
+        opacity: 0;
+    }
+
+    4% {
+        opacity: 1;
+    }
+
+    23% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ============================================= */
+/* FONDO DECORATIVO */
+/* Rectángulo crema ubicado detrás del carrusel */
+/* ============================================= */
+
+.fondo-decorativo-carrera {
+    width: 75%;
+    height: 390px;
+
+    background-color: #d8c7bd;
+
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    z-index: 1;
+}
+
+
+/* ============================================= */
+/* TÍTULO SOBRE LAS IMÁGENES */
+/* Cuadro oscuro que aparece sobre el carrusel */
+/* ============================================= */
+
+.titulo-imagen-carrera {
+    width: 75%;
+
+    background-color: #48434f;
+    color: #ffffff;
+
+    padding: 22px 28px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 3;
+}
+
+.titulo-imagen-carrera h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 5px;
+}
+
+.titulo-imagen-carrera p {
+    color: #dfc1af;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA TABLETAS */
+/* Ajustes cuando la pantalla mide hasta 1100 px */
+/* ============================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .bloque-carrera {
+        width: 90%;
+        gap: 45px;
+    }
+
+    .contenido-carrera h2 {
+        font-size: 38px;
+    }
+
+    .carrusel-universidad {
+        width: 85%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES */
+/* Coloca el texto y el carrusel verticalmente */
+/* ============================================= */
+
+@media screen and (max-width: 850px) {
+
+    /* Logo arriba y menú debajo */
+
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    /* Permite que el menú ocupe varias filas */
+
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    /* Desactiva el fondo fijo en celulares */
+
+    .portada-universidad {
+        min-height: 45vh;
+        background-attachment: scroll;
+    }
+
+    /* Convierte las dos columnas en una */
+
+    .bloque-carrera {
+        width: 85%;
+        padding: 75px 0;
+
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .contenido-carrera h2 {
+        font-size: 35px;
+    }
+
+    .contenedor-imagen-carrera {
+        min-height: 440px;
+    }
+
+    .carrusel-universidad {
+        width: 88%;
+        height: 380px;
+    }
+
+    .fondo-decorativo-carrera {
+        width: 80%;
+        height: 330px;
+    }
+
+    .titulo-imagen-carrera {
+        width: 82%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES PEQUEÑOS */
+/* Ajustes cuando la pantalla mide hasta 500 px */
+/* ============================================= */
+
+@media screen and (max-width: 500px) {
+
+    .nombre-logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px 12px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada-universidad {
+        width: 88%;
+    }
+
+    .contenido-portada-universidad h1 {
+        font-size: 38px;
+    }
+
+    .descripcion-portada-universidad {
+        font-size: 15px;
+    }
+
+    .bloque-carrera {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .contenido-carrera h2 {
+        font-size: 30px;
+    }
+
+    .descripcion-carrera {
+        font-size: 15px;
+    }
+
+    .contenedor-imagen-carrera {
+        min-height: 380px;
+    }
+
+    .carrusel-universidad {
+        width: 90%;
+        height: 330px;
+    }
+
+    .fondo-decorativo-carrera {
+        height: 285px;
+    }
+
+    .titulo-imagen-carrera {
+        width: 88%;
+        padding: 17px 20px;
+    }
+
+    .titulo-imagen-carrera h3 {
+        font-size: 23px;
+    }
+
+    .titulo-imagen-carrera p {
+        font-size: 13px;
+    }
+
+}

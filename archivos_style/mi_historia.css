@@ -1,0 +1,702 @@
+/* ============================================= */
+/* REINICIO GENERAL */
+/* Elimina espacios predeterminados del navegador */
+/* ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1f0;
+    color: #333333;
+}
+
+
+/* ============================================= */
+/* ENCABEZADO */
+/* Es el mismo encabezado de las otras páginas */
+/* ============================================= */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* LOGO */
+/* Muestra el nombre y el texto Página personal */
+/* ============================================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-top: -3px;
+}
+
+
+/* ============================================= */
+/* MENÚ DE NAVEGACIÓN */
+/* Organiza los enlaces horizontalmente */
+/* ============================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+/* Cambia el enlace al pasar el cursor y señala
+   la página que está activa */
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+/* ============================================= */
+/* PORTADA DE MI HISTORIA */
+/* Imagen principal de fondo */
+/* ============================================= */
+
+.portada-historia {
+    min-height: 55vh;
+
+    background-image: url("../img_index/fondo_historia.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Produce un efecto de fondo fijo al desplazarse */
+    background-attachment: fixed;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CAPA OSCURA */
+/* Oscurece la imagen para que el texto se lea */
+/* ============================================= */
+
+.capa-oscura-historia {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(18, 18, 18, 0.76),
+        rgba(18, 18, 18, 0.44)
+    );
+}
+
+
+/* ============================================= */
+/* TEXTO DE LA PORTADA */
+/* Limita el texto al lado izquierdo */
+/* ============================================= */
+
+.contenido-portada-historia {
+    width: 85%;
+    max-width: 1200px;
+
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+}
+
+.contenido-portada-historia h1,
+.contenido-portada-historia p {
+    max-width: 650px;
+}
+
+.subtitulo-portada {
+    color: #c68663;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.contenido-portada-historia h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.descripcion-portada-historia {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ============================================= */
+/* SECCIONES DE LA HISTORIA */
+/* Fondo general de todas las etapas */
+/* ============================================= */
+
+.secciones-historia {
+    width: 100%;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* BLOQUE DE CADA ETAPA */
+/* Divide cada parte en texto e imagen */
+/* ============================================= */
+
+.bloque-historia {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 110px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+
+    border-bottom: 1px solid rgba(72, 67, 79, 0.15);
+}
+
+
+/* Elimina la línea inferior del último bloque */
+
+.bloque-historia:last-child {
+    border-bottom: none;
+}
+
+
+/* ============================================= */
+/* BLOQUE INVERTIDO */
+/* Coloca la imagen a la izquierda y el texto
+   a la derecha */
+/* ============================================= */
+
+.bloque-invertido .contenido-historia {
+    order: 2;
+}
+
+.bloque-invertido .contenedor-imagen-historia {
+    order: 1;
+}
+
+
+/* ============================================= */
+/* TEXTO DE CADA ETAPA */
+/* ============================================= */
+
+.contenido-historia {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+/* Año o periodo mostrado encima del título */
+
+.fecha-historia {
+    color: #c2835f;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+/* Título de cada etapa */
+
+.contenido-historia h2 {
+    color: #48434f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+/* Línea pequeña debajo del título */
+
+.contenido-historia h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    background-color: #c2835f;
+
+    margin-top: 18px;
+}
+
+/* Párrafos de cada etapa */
+
+.descripcion-historia {
+    color: #56515a;
+    font-size: 17px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR DE LA IMAGEN */
+/* Mantiene la fotografía y sus decoraciones */
+/* ============================================= */
+
+.contenedor-imagen-historia {
+    min-height: 500px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================================= */
+/* CARRUSEL AUTOMÁTICO DE IMÁGENES */
+/* Contiene todas las fotografías superpuestas */
+/* ============================================= */
+
+.carrusel-historia {
+    width: 82%;
+    height: 440px;
+
+    position: relative;
+    z-index: 2;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Todas las imágenes ocupan exactamente
+   el mismo espacio dentro del carrusel */
+
+.carrusel-historia img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+
+    animation-name: cambiarImagenHistoria;
+    animation-duration: 32s;
+    animation-iteration-count: infinite;
+}
+
+/* Cada imagen comienza en un momento diferente */
+
+.carrusel-historia img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.carrusel-historia img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.carrusel-historia img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.carrusel-historia img:nth-child(4) {
+    animation-delay: 12s;
+}
+
+.carrusel-historia img:nth-child(5) {
+    animation-delay: 16s;
+}
+
+.carrusel-historia img:nth-child(6) {
+    animation-delay: 20s;
+}
+
+.carrusel-historia img:nth-child(7) {
+    animation-delay: 24s;
+}
+
+.carrusel-historia img:nth-child(8) {
+    animation-delay: 28s;
+}
+
+
+/* Animación que muestra y oculta cada fotografía */
+
+@keyframes cambiarImagenHistoria {
+
+    0% {
+        opacity: 0;
+    }
+
+    2% {
+        opacity: 1;
+    }
+
+    11% {
+        opacity: 1;
+    }
+
+    12.5% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ============================================= */
+/* FONDO DECORATIVO */
+/* Rectángulo color crema detrás de la foto */
+/* ============================================= */
+
+.fondo-decorativo-historia {
+    width: 75%;
+    height: 390px;
+
+    background-color: #d8c7bd;
+
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    z-index: 1;
+}
+
+
+/* En los bloques invertidos, la decoración cambia
+   hacia el lado izquierdo */
+
+.bloque-invertido .fondo-decorativo-historia {
+    right: auto;
+    left: 0;
+}
+
+
+/* ============================================= */
+/* TÍTULO SOBRE LA IMAGEN */
+/* Cuadro oscuro ubicado encima de la fotografía */
+/* ============================================= */
+
+.titulo-imagen-historia {
+    width: 75%;
+
+    background-color: #48434f;
+    color: #ffffff;
+
+    padding: 22px 28px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 3;
+}
+
+
+/* Cuando la fotografía está a la izquierda,
+   el título aparece del lado derecho */
+
+.bloque-invertido .titulo-imagen-historia {
+    left: auto;
+    right: 0;
+}
+
+.titulo-imagen-historia h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 5px;
+}
+
+.titulo-imagen-historia p {
+    color: #dfc1af;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA TABLETAS */
+/* Reduce espacios y tamaños cuando la pantalla
+   mide 1100 px o menos */
+/* ============================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .bloque-historia {
+        width: 90%;
+        gap: 45px;
+    }
+
+    .contenido-historia h2 {
+        font-size: 38px;
+    }
+
+    .carrusel-historia {
+        width: 85%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES */
+/* Coloca texto e imagen uno debajo del otro */
+/* ============================================= */
+
+@media screen and (max-width: 850px) {
+
+    /* Logo arriba y menú debajo */
+
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    /* El menú permanece visible y puede ocupar
+       varias filas */
+
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    /* En celulares se desactiva el fondo fijo */
+
+    .portada-historia {
+        min-height: 45vh;
+        background-attachment: scroll;
+    }
+
+    .bloque-historia {
+        width: 85%;
+        padding: 75px 0;
+
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    /* En celulares siempre se presenta primero
+       el texto y después la imagen */
+
+    .bloque-invertido .contenido-historia {
+        order: 1;
+    }
+
+    .bloque-invertido .contenedor-imagen-historia {
+        order: 2;
+    }
+
+    .contenido-historia h2 {
+        font-size: 35px;
+    }
+
+    .contenedor-imagen-historia {
+        min-height: 440px;
+    }
+
+    .carrusel-historia {
+        width: 88%;
+        height: 380px;
+    }
+
+    .fondo-decorativo-historia {
+        width: 80%;
+        height: 330px;
+    }
+
+    .titulo-imagen-historia {
+        width: 82%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES PEQUEÑOS */
+/* Ajustes para pantallas de 500 px o menos */
+/* ============================================= */
+
+@media screen and (max-width: 500px) {
+
+    .nombre-logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px 12px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada-historia {
+        width: 88%;
+    }
+
+    .contenido-portada-historia h1 {
+        font-size: 42px;
+    }
+
+    .descripcion-portada-historia {
+        font-size: 15px;
+    }
+
+    .bloque-historia {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .contenido-historia h2 {
+        font-size: 30px;
+    }
+
+    .descripcion-historia {
+        font-size: 15px;
+    }
+
+    .contenedor-imagen-historia {
+        min-height: 380px;
+    }
+
+    .carrusel-historia {
+        width: 90%;
+        height: 330px;
+    }
+
+    .fondo-decorativo-historia {
+        height: 285px;
+    }
+
+    .titulo-imagen-historia {
+        width: 88%;
+        padding: 17px 20px;
+    }
+
+    .titulo-imagen-historia h3 {
+        font-size: 23px;
+    }
+
+    .titulo-imagen-historia p {
+        font-size: 13px;
+    }
+
+}

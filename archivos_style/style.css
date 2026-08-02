@@ -1,0 +1,476 @@
+/* -------------------------------------------------- */
+/* REINICIO GENERAL */
+/* -------------------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background-color: #f4f1f0;
+}
+
+/* -------------------------------------------------- */
+/* ENCABEZADO */
+/* -------------------------------------------------- */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* -------------------------------------------------- */
+/* LOGO */
+/* -------------------------------------------------- */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: -3px;
+}
+
+/* -------------------------------------------------- */
+/* MENÚ */
+/* -------------------------------------------------- */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+/* -------------------------------------------------- */
+/* PORTADA */
+/* -------------------------------------------------- */
+
+.portada {
+    min-height: calc(100vh - 120px);
+
+    /*
+       Coloca tu imagen dentro de la carpeta img
+       con el nombre fondo-inicio.jpg
+    */
+
+    background-image: url("../img_index/fondo_principal.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+/* Capa oscura sobre la imagen */
+
+.capa-oscura {
+    width: 100%;
+    height: 100%;
+
+    background:linear-gradient(
+
+        to right,
+
+        rgba(18,18,18,.72),
+
+        rgba(18,18,18,.48)
+
+    );
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Contenido principal */
+
+.contenido-portada {
+    width: 82%;
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr;
+    align-items: center;
+    gap: 80px;
+
+    position: relative;
+    z-index: 2;
+
+    padding: 70px 0;
+}
+
+/* -------------------------------------------------- */
+/* PRESENTACIÓN IZQUIERDA */
+/* -------------------------------------------------- */
+
+.presentacion {
+    animation: aparecerIzquierda 1s ease;
+}
+
+.texto-pequeno {
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.presentacion h1 {
+    max-width: 700px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 70px;
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+.presentacion h1 span {
+    display: block;
+    color: #ffffff;
+}
+
+.descripcion {
+    max-width: 650px;
+
+    color: #e3e1e4;
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+/* Botón principal */
+
+.boton-conocer {
+    display: inline-block;
+
+    background-color: #c2835f;
+    color: #ffffff;
+
+    padding: 16px 28px;
+
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.boton-conocer:hover {
+    background-color: #a96e4e;
+    transform: translateY(-3px);
+}
+
+
+
+/* ========================= */
+/* FOTO PERSONAL */
+/* ========================= */
+
+.foto-personal{
+
+    position: relative;
+
+    text-align: center;
+
+}
+
+.foto-personal img{
+
+    width:320px;
+
+    height:420px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    border: none;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.capa-oscura-foto{
+
+    position: absolute;
+
+    top: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 320px;
+
+    height: 420px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        to right,
+        rgba(18,18,18,.72),
+        rgba(18,18,18,.48)
+    );
+
+}
+
+.foto-personal h3{
+
+    margin-top:20px;
+
+    font-size:28px;
+
+    font-family:Georgia, serif;
+
+    font-weight:normal;
+
+}
+
+.foto-personal p{
+
+    margin-top:8px;
+
+    color:#ececec;
+
+    font-size:16px;
+
+}
+
+
+/* -------------------------------------------------- */
+/* MENSAJE INFERIOR */
+/* -------------------------------------------------- */
+
+.mensaje-final {
+    background-color: #f5f1ef;
+    color: #48434f;
+
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.mensaje-final p {
+    color: #b47655;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.mensaje-final h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 35px;
+    font-weight: normal;
+}
+
+/* -------------------------------------------------- */
+/* ANIMACIONES */
+/* -------------------------------------------------- */
+
+@keyframes aparecerIzquierda {
+
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* -------------------------------------------------- */
+/* DISEÑO PARA TABLETAS */
+/* -------------------------------------------------- */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .contenido-portada {
+        width: 88%;
+        gap: 40px;
+    }
+
+    .presentacion h1 {
+        font-size: 55px;
+    }
+
+}
+
+/* -------------------------------------------------- */
+/* DISEÑO PARA CELULARES */
+/* -------------------------------------------------- */
+
+@media screen and (max-width: 850px) {
+
+    /* El encabezado puede aumentar su altura */
+    .encabezado {
+        position: relative;
+    }
+
+    /* Logo arriba y menú debajo */
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    /* Tamaño del nombre en pantallas pequeñas */
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    /* El menú siempre permanece visible */
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+
+        position: static;
+        padding: 0;
+
+        background-color: transparent;
+    }
+
+    /* Ajuste de cada enlace */
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    .contenido-portada {
+        width: 85%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 80px 0 100px;
+    }
+
+    .presentacion h1 {
+        font-size: 45px;
+    }
+
+    .texto-pequeno {
+        font-size: 19px;
+    }
+
+    .descripcion {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .foto-personal img {
+        width: 240px;
+        height: 320px;
+    }
+
+    .capa-oscura-foto {
+        width: 240px;
+        height: 320px;
+    }
+
+}
+
+
+/* Celulares pequeños */
+
+@media screen and (max-width: 500px) {
+
+    .presentacion h1 {
+        font-size: 35px;
+    }
+
+    .descripcion {
+        font-size: 15px;
+    }
+
+    .mensaje-final h2 {
+        font-size: 27px;
+    }
+
+}

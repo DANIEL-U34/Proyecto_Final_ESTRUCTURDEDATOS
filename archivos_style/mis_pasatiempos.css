@@ -1,0 +1,637 @@
+/* ============================================= */
+/* REINICIO GENERAL */
+/* Elimina los espacios que coloca el navegador */
+/* ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1f0;
+    color: #333333;
+}
+
+
+/* ============================================= */
+/* ENCABEZADO */
+/* Conserva el mismo estilo de las demás páginas */
+/* ============================================= */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* LOGO */
+/* Contiene el nombre y el texto Página personal */
+/* ============================================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-top: -3px;
+}
+
+
+/* ============================================= */
+/* MENÚ DE NAVEGACIÓN */
+/* Organiza horizontalmente todos los enlaces */
+/* ============================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+/* Cambia el enlace al colocar el cursor encima
+   y marca la página que está abierta */
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+/* ============================================= */
+/* PORTADA DE MIS PASATIEMPOS */
+/* Utiliza una imagen principal como fondo */
+/* ============================================= */
+
+.portada-pasatiempos {
+    min-height: 55vh;
+
+    background-image: url("../img_index/fondo_pasatiempos.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Mantiene el fondo fijo al desplazarse */
+    background-attachment: fixed;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CAPA OSCURA */
+/* Oscurece la imagen de fondo para leer el texto */
+/* ============================================= */
+
+.capa-oscura-pasatiempos {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(18, 18, 18, 0.76),
+        rgba(18, 18, 18, 0.44)
+    );
+}
+
+
+/* ============================================= */
+/* CONTENIDO DE LA PORTADA */
+/* Coloca el texto principalmente a la izquierda */
+/* ============================================= */
+
+.contenido-portada-pasatiempos {
+    width: 85%;
+    max-width: 1200px;
+
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+}
+
+/* Evita que el texto ocupe toda la pantalla */
+
+.contenido-portada-pasatiempos h1,
+.contenido-portada-pasatiempos p {
+    max-width: 700px;
+}
+
+.subtitulo-portada {
+    color: #c68663;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.contenido-portada-pasatiempos h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.descripcion-portada-pasatiempos {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ============================================= */
+/* SECCIÓN PRINCIPAL */
+/* Contiene el pasatiempo de jugar videojuegos */
+/* ============================================= */
+
+.seccion-pasatiempo {
+    width: 100%;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* BLOQUE DEL PASATIEMPO */
+/* Divide la sección en texto y carrusel */
+/* ============================================= */
+
+.bloque-pasatiempo {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 110px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+
+/* ============================================= */
+/* TEXTO DEL PASATIEMPO */
+/* ============================================= */
+
+.contenido-pasatiempo {
+    position: relative;
+    z-index: 2;
+
+    /* Evita que el texto ensanche la columna */
+    min-width: 0;
+}
+
+.subtitulo-pasatiempo {
+    color: #c2835f;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+.contenido-pasatiempo h2 {
+    color: #48434f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+/* Línea decorativa debajo del título */
+
+.contenido-pasatiempo h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    background-color: #c2835f;
+
+    margin-top: 18px;
+}
+
+.descripcion-pasatiempo {
+    color: #56515a;
+    font-size: 17px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR DEL CARRUSEL */
+/* Agrupa las imágenes y sus decoraciones */
+/* ============================================= */
+
+.contenedor-imagen-pasatiempo {
+    min-width: 0;
+    min-height: 500px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CARRUSEL AUTOMÁTICO */
+/* Muestra cuatro imágenes de forma automática */
+/* ============================================= */
+
+.carrusel-pasatiempos {
+    width: 82%;
+    height: 440px;
+
+    position: relative;
+    z-index: 2;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Todas las imágenes ocupan exactamente
+   el mismo lugar dentro del carrusel */
+
+.carrusel-pasatiempos img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+
+    animation-name: cambiarImagenPasatiempos;
+    animation-duration: 16s;
+    animation-iteration-count: infinite;
+}
+
+
+/* Cada imagen comienza cuatro segundos después */
+
+.carrusel-pasatiempos img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.carrusel-pasatiempos img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.carrusel-pasatiempos img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.carrusel-pasatiempos img:nth-child(4) {
+    animation-delay: 12s;
+}
+
+
+/* ============================================= */
+/* ANIMACIÓN DEL CARRUSEL */
+/* Cada imagen permanece visible unos segundos */
+/* ============================================= */
+
+@keyframes cambiarImagenPasatiempos {
+
+    0% {
+        opacity: 0;
+    }
+
+    4% {
+        opacity: 1;
+    }
+
+    23% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ============================================= */
+/* FONDO DECORATIVO */
+/* Rectángulo crema ubicado detrás del carrusel */
+/* ============================================= */
+
+.fondo-decorativo-pasatiempo {
+    width: 75%;
+    height: 390px;
+
+    background-color: #d8c7bd;
+
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    z-index: 1;
+}
+
+
+/* ============================================= */
+/* TÍTULO SOBRE LAS IMÁGENES */
+/* Cuadro oscuro que aparece sobre el carrusel */
+/* ============================================= */
+
+.titulo-imagen-pasatiempo {
+    width: 75%;
+
+    background-color: #48434f;
+    color: #ffffff;
+
+    padding: 22px 28px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 3;
+}
+
+.titulo-imagen-pasatiempo h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 5px;
+}
+
+.titulo-imagen-pasatiempo p {
+    color: #dfc1af;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA TABLETAS */
+/* Ajustes cuando la pantalla mide hasta 1100 px */
+/* ============================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .bloque-pasatiempo {
+        width: 90%;
+        gap: 45px;
+    }
+
+    .contenido-pasatiempo h2 {
+        font-size: 38px;
+    }
+
+    .carrusel-pasatiempos {
+        width: 85%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES */
+/* Coloca el texto y el carrusel verticalmente */
+/* ============================================= */
+
+@media screen and (max-width: 850px) {
+
+    /* Logo arriba y menú debajo */
+
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    /* Permite que el menú ocupe varias filas */
+
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    /* Desactiva el fondo fijo en celulares */
+
+    .portada-pasatiempos {
+        min-height: 45vh;
+        background-attachment: scroll;
+    }
+
+    /* Convierte las dos columnas en una */
+
+    .bloque-pasatiempo {
+        width: 85%;
+        padding: 75px 0;
+
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .contenido-pasatiempo h2 {
+        font-size: 35px;
+    }
+
+    .contenedor-imagen-pasatiempo {
+        min-height: 440px;
+    }
+
+    .carrusel-pasatiempos {
+        width: 88%;
+        height: 380px;
+    }
+
+    .fondo-decorativo-pasatiempo {
+        width: 80%;
+        height: 330px;
+    }
+
+    .titulo-imagen-pasatiempo {
+        width: 82%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES PEQUEÑOS */
+/* Ajustes cuando la pantalla mide hasta 500 px */
+/* ============================================= */
+
+@media screen and (max-width: 500px) {
+
+    .nombre-logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px 12px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada-pasatiempos {
+        width: 88%;
+    }
+
+    .contenido-portada-pasatiempos h1 {
+        font-size: 40px;
+    }
+
+    .descripcion-portada-pasatiempos {
+        font-size: 15px;
+    }
+
+    .bloque-pasatiempo {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .contenido-pasatiempo h2 {
+        font-size: 30px;
+    }
+
+    .descripcion-pasatiempo {
+        font-size: 15px;
+    }
+
+    .contenedor-imagen-pasatiempo {
+        min-height: 380px;
+    }
+
+    .carrusel-pasatiempos {
+        width: 90%;
+        height: 330px;
+    }
+
+    .fondo-decorativo-pasatiempo {
+        height: 285px;
+    }
+
+    .titulo-imagen-pasatiempo {
+        width: 88%;
+        padding: 17px 20px;
+    }
+
+    .titulo-imagen-pasatiempo h3 {
+        font-size: 23px;
+    }
+
+    .titulo-imagen-pasatiempo p {
+        font-size: 13px;
+    }
+
+}

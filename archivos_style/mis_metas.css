@@ -1,0 +1,683 @@
+/* ============================================= */
+/* REINICIO GENERAL */
+/* Elimina espacios predeterminados del navegador */
+/* ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1f0;
+    color: #333333;
+}
+
+
+/* ============================================= */
+/* ENCABEZADO */
+/* Mantiene el mismo diseño de las demás páginas */
+/* ============================================= */
+
+.encabezado {
+    width: 100%;
+    background-color: #48434f;
+
+    position: relative;
+    z-index: 1000;
+}
+
+.navegacion {
+    width: 94%;
+    min-height: 120px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* LOGO */
+/* Nombre y descripción de la página */
+/* ============================================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nombre-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.descripcion-logo {
+    color: #c68663;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-top: -3px;
+}
+
+
+/* ============================================= */
+/* MENÚ DE NAVEGACIÓN */
+/* Organiza los enlaces horizontalmente */
+/* ============================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    list-style: none;
+}
+
+.menu a {
+    color: #c68663;
+    text-decoration: none;
+    font-size: 17px;
+
+    padding: 15px 5px;
+
+    transition:
+        color 0.3s ease,
+        border-bottom 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: #ffffff;
+    border-bottom: 2px solid #c68663;
+}
+
+
+/* ============================================= */
+/* PORTADA DE MIS METAS */
+/* Imagen principal utilizada como fondo */
+/* ============================================= */
+
+.portada-metas {
+    min-height: 55vh;
+
+    background-image: url("../img_index/fondo_metas.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Hace que el fondo permanezca fijo al bajar */
+    background-attachment: fixed;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CAPA OSCURA */
+/* Oscurece la portada para facilitar la lectura */
+/* ============================================= */
+
+.capa-oscura-metas {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(18, 18, 18, 0.76),
+        rgba(18, 18, 18, 0.44)
+    );
+}
+
+
+/* ============================================= */
+/* CONTENIDO DE LA PORTADA */
+/* Mantiene el texto en la parte izquierda */
+/* ============================================= */
+
+.contenido-portada-metas {
+    width: 85%;
+    max-width: 1200px;
+
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+}
+
+.contenido-portada-metas h1,
+.contenido-portada-metas p {
+    max-width: 700px;
+}
+
+.subtitulo-portada {
+    color: #c68663;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.contenido-portada-metas h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.descripcion-portada-metas {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR GENERAL */
+/* Incluye amigos, amiga y metas */
+/* ============================================= */
+
+.secciones-metas {
+    width: 100%;
+    background-color: #f4f1f0;
+}
+
+
+/* ============================================= */
+/* BLOQUE DE CADA APARTADO */
+/* Divide cada sección en texto y carrusel */
+/* ============================================= */
+
+.bloque-meta {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 110px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+
+    border-bottom: 1px solid rgba(72, 67, 79, 0.15);
+}
+
+
+/* El último bloque no necesita línea inferior */
+
+.bloque-meta:last-child {
+    border-bottom: none;
+}
+
+
+/* ============================================= */
+/* BLOQUES INVERTIDOS */
+/* Coloca el carrusel a la izquierda */
+/* ============================================= */
+
+.bloque-invertido .contenido-meta {
+    order: 2;
+}
+
+.bloque-invertido .contenedor-imagen-meta {
+    order: 1;
+}
+
+
+/* ============================================= */
+/* TEXTO DE CADA APARTADO */
+/* ============================================= */
+
+.contenido-meta {
+    min-width: 0;
+
+    position: relative;
+    z-index: 2;
+}
+
+.subtitulo-meta {
+    color: #c2835f;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+.contenido-meta h2 {
+    color: #48434f;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+
+/* Línea decorativa debajo del título */
+
+.contenido-meta h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 3px;
+
+    background-color: #c2835f;
+
+    margin-top: 18px;
+}
+
+.descripcion-meta {
+    color: #56515a;
+    font-size: 17px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+
+/* ============================================= */
+/* CONTENEDOR DE LAS IMÁGENES */
+/* Agrupa el carrusel y sus decoraciones */
+/* ============================================= */
+
+.contenedor-imagen-meta {
+    min-width: 0;
+    min-height: 500px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================= */
+/* CARRUSEL AUTOMÁTICO */
+/* Muestra cuatro imágenes por apartado */
+/* ============================================= */
+
+.carrusel-metas {
+    width: 82%;
+    height: 440px;
+
+    position: relative;
+    z-index: 2;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Todas las imágenes ocupan el mismo lugar */
+
+.carrusel-metas img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+
+    animation-name: cambiarImagenMetas;
+    animation-duration: 16s;
+    animation-iteration-count: infinite;
+}
+
+
+/* Cada imagen empieza cuatro segundos después */
+
+.carrusel-metas img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.carrusel-metas img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.carrusel-metas img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.carrusel-metas img:nth-child(4) {
+    animation-delay: 12s;
+}
+
+
+/* ============================================= */
+/* ANIMACIÓN DEL CARRUSEL */
+/* Cada fotografía aparece durante unos segundos */
+/* ============================================= */
+
+@keyframes cambiarImagenMetas {
+
+    0% {
+        opacity: 0;
+    }
+
+    4% {
+        opacity: 1;
+    }
+
+    23% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ============================================= */
+/* FONDO DECORATIVO */
+/* Rectángulo crema detrás del carrusel */
+/* ============================================= */
+
+.fondo-decorativo-meta {
+    width: 75%;
+    height: 390px;
+
+    background-color: #d8c7bd;
+
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    z-index: 1;
+}
+
+
+/* En los bloques invertidos cambia de lado */
+
+.bloque-invertido .fondo-decorativo-meta {
+    right: auto;
+    left: 0;
+}
+
+
+/* ============================================= */
+/* TÍTULO SOBRE EL CARRUSEL */
+/* Cuadro oscuro situado sobre las imágenes */
+/* ============================================= */
+
+.titulo-imagen-meta {
+    width: 75%;
+
+    background-color: #48434f;
+    color: #ffffff;
+
+    padding: 22px 28px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 3;
+}
+
+
+/* En los bloques invertidos aparece a la derecha */
+
+.bloque-invertido .titulo-imagen-meta {
+    left: auto;
+    right: 0;
+}
+
+.titulo-imagen-meta h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 5px;
+}
+
+.titulo-imagen-meta p {
+    color: #dfc1af;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================= */
+/* DISEÑO PARA TABLETAS */
+/* Pantallas de 1100 px o menos */
+/* ============================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .bloque-meta {
+        width: 90%;
+        gap: 45px;
+    }
+
+    .contenido-meta h2 {
+        font-size: 38px;
+    }
+
+    .carrusel-metas {
+        width: 85%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES */
+/* Pantallas de 850 px o menos */
+/* ============================================= */
+
+@media screen and (max-width: 850px) {
+
+    /* Logo arriba y menú debajo */
+
+    .navegacion {
+        width: 92%;
+        min-height: auto;
+        padding: 25px 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nombre-logo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .descripcion-logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+
+    /* El menú puede ocupar varias filas */
+
+    .menu {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+
+    /* Desactiva el fondo fijo en celulares */
+
+    .portada-metas {
+        min-height: 45vh;
+        background-attachment: scroll;
+    }
+
+
+    /* Coloca el texto y el carrusel verticalmente */
+
+    .bloque-meta {
+        width: 85%;
+        padding: 75px 0;
+
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+
+    /* En celulares siempre aparece primero el texto */
+
+    .bloque-invertido .contenido-meta {
+        order: 1;
+    }
+
+    .bloque-invertido .contenedor-imagen-meta {
+        order: 2;
+    }
+
+    .contenido-meta h2 {
+        font-size: 35px;
+    }
+
+    .contenedor-imagen-meta {
+        min-height: 440px;
+    }
+
+    .carrusel-metas {
+        width: 88%;
+        height: 380px;
+    }
+
+    .fondo-decorativo-meta {
+        width: 80%;
+        height: 330px;
+    }
+
+    .titulo-imagen-meta {
+        width: 82%;
+    }
+
+}
+
+
+/* ============================================= */
+/* DISEÑO PARA CELULARES PEQUEÑOS */
+/* Pantallas de 500 px o menos */
+/* ============================================= */
+
+@media screen and (max-width: 500px) {
+
+    .nombre-logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px 12px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .contenido-portada-metas {
+        width: 88%;
+    }
+
+    .contenido-portada-metas h1 {
+        font-size: 40px;
+    }
+
+    .descripcion-portada-metas {
+        font-size: 15px;
+    }
+
+    .bloque-meta {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .contenido-meta h2 {
+        font-size: 30px;
+    }
+
+    .descripcion-meta {
+        font-size: 15px;
+    }
+
+    .contenedor-imagen-meta {
+        min-height: 380px;
+    }
+
+    .carrusel-metas {
+        width: 90%;
+        height: 330px;
+    }
+
+    .fondo-decorativo-meta {
+        height: 285px;
+    }
+
+    .titulo-imagen-meta {
+        width: 88%;
+        padding: 17px 20px;
+    }
+
+    .titulo-imagen-meta h3 {
+        font-size: 23px;
+    }
+
+    .titulo-imagen-meta p {
+        font-size: 13px;
+    }
+
+}
